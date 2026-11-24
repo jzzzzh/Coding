@@ -3,7 +3,7 @@
 本目录是 PyTorch 参考实现；`test/llm_coding/` 的同名空文件用于自己默写，
 不是自动化测试。每个答案文件都可以独立运行，无需下载数据集或预训练权重。
 
-建议顺序：CNN → RNN → LSTM → GRU → Self-Attention → MHA → Transformer → ViT。
+建议顺序：CNN → RNN → LSTM → GRU → Self-Attention → MHA → Transformer → ViT → PPO → GRPO。
 这里将经典神经网络一并放在 `llm_coding` 学习目录中；CNN 和 ViT 是视觉模型。
 
 | 文件 | 学习重点 | 输入 → 输出 |
@@ -13,6 +13,8 @@
 | `lstm.py` | 输入门、遗忘门、候选记忆、输出门，h/c 更新 | `[B, T, I]` → 序列及 `(h, c)` |
 | `gru.py` | 重置门、更新门、候选状态 | `[B, T, I]` → 序列及末状态 |
 | `vit.py` | Patch Embedding、CLS、可学习位置编码、手写多头注意力、Pre-LN Encoder | `[B, 3, S, S]` → `[B, 类别数]` |
+| `ppo.py` | Actor-Critic + clipped surrogate；A = R − V(s) | state → action / value |
+| `grpo.py` | 无 Critic；组内相对优势 + 同款 clip | prompt 组采样 → policy update |
 
 `B` 是 batch 大小，`T` 是序列长度，`I/H` 是输入/隐藏维度。循环模型
 仅实现单层、单向、等长非空序列；不支持 padding mask。它们的状态形状
@@ -28,7 +30,12 @@ ViT 固定图像大小，不做位置编码插值；默认是方便本机运行�
 .venv/bin/python answers/llm_coding/lstm.py
 .venv/bin/python answers/llm_coding/gru.py
 .venv/bin/python answers/llm_coding/vit.py
+.venv/bin/python answers/llm_coding/ppo.py
+.venv/bin/python answers/llm_coding/grpo.py
 ```
+
+`ppo.py` / `grpo.py`：最简 PPO（Actor-Critic + clip）与 GRPO（组内相对优势、无 Critic）。
+
 
 CNN 和 ViT 返回原始 logits，可直接用于 `nn.CrossEntropyLoss`，无需先 softmax。
 例如一次训练更新：
