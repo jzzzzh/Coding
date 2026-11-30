@@ -5,7 +5,8 @@
 - 关键三步：定义状态 -> 找转移方程 -> 确定初始值与遍历顺序
 - 适合最优值、方案数、能否凑出某状态
 
-常见信号：最优、最多/最少、方案数、背包、序列递推
+常见信号：最优、最多/最少、方案数、背包、序列递推、
+子串(连续) / 子序列(可不连续)、回文、编辑距离
 """
 
 
@@ -142,3 +143,182 @@ def coin_change(coins, amount):
         for x in range(coin, amount + 1):
             dp[x] = min(dp[x], dp[x - coin] + 1)
     return dp[amount] if dp[amount] != float("inf") else -1
+
+
+# 题目：给定两个字符串，返回最长公共子串（必须连续）的长度；任一为空返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('abcde', 'abfce') == 2
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('aaaa', 'aa') == 2
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('abc', 'def') == 0
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('', 'abc') == 0
+def longest_common_substring(s, t):
+    """变体：最长公共子串（连续）。
+
+    思路：dp[i][j] = 以 s[i-1]、t[j-1] 结尾的公共子串长度；
+    相等则 dp[i-1][j-1]+1，否则置 0；全局取 max。
+    """
+    if not s or not t:
+        return 0
+    n, m = len(s), len(t)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    best = 0
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if s[i - 1] == t[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+                best = max(best, dp[i][j])
+    return best
+
+
+# 题目：给定两个字符串，返回最长公共子序列（可不连续）的长度；任一为空返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('abcde', 'ace') == 3
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('abc', 'abc') == 3
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('abc', 'def') == 0
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('', 'a') == 0
+def longest_common_subsequence(s, t):
+    """变体：最长公共子序列 (LCS，可不连续)。
+
+    思路：dp[i][j] = s[:i] 与 t[:j] 的 LCS 长度；
+    相等取对角线 +1，否则取左边或上边的较大值。
+    """
+    n, m = len(s), len(t)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if s[i - 1] == t[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1] + 1
+            else:
+                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+    return dp[n][m]
+
+
+# 题目：给定字符串，返回最长回文子串（连续）的长度；空串返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('babad') == 3
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('cbbd') == 2
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('a') == 1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('') == 0
+def longest_palindromic_substring(s):
+    """变体：最长回文子串（连续）。
+
+    思路：dp[i][j] 表示 s[i..j] 是否回文；
+    长度为 1/2 先填，更长区间依赖内侧 dp[i+1][j-1]。
+    """
+    n = len(s)
+    if n == 0:
+        return 0
+    dp = [[False] * n for _ in range(n)]
+    best = 1
+    for i in range(n):
+        dp[i][i] = True
+    for i in range(n - 1):
+        if s[i] == s[i + 1]:
+            dp[i][i + 1] = True
+            best = 2
+    for length in range(3, n + 1):
+        for i in range(n - length + 1):
+            j = i + length - 1
+            if s[i] == s[j] and dp[i + 1][j - 1]:
+                dp[i][j] = True
+                best = length
+    return best
+
+
+# 题目：给定字符串，返回最长回文子序列（可不连续）的长度；空串返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('bbbab') == 4
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('cbbd') == 2
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('a') == 1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('') == 0
+def longest_palindromic_subsequence(s):
+    """变体：最长回文子序列（可不连续）。
+
+    思路：dp[i][j] = s[i..j] 的最长回文子序列长度；
+    两端相等则内侧 +2，否则取砍掉一端后的较大值。
+    等价于 s 与 reverse(s) 的 LCS。
+    """
+    n = len(s)
+    if n == 0:
+        return 0
+    dp = [[0] * n for _ in range(n)]
+    for i in range(n):
+        dp[i][i] = 1
+    for length in range(2, n + 1):
+        for i in range(n - length + 1):
+            j = i + length - 1
+            if s[i] == s[j]:
+                dp[i][j] = dp[i + 1][j - 1] + 2 if length > 2 else 2
+            else:
+                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])
+    return dp[0][n - 1]
+
+
+# 题目：给定两个字符串 word1、word2，返回将 word1 变成 word2 的最少操作数；操作仅为插入、删除或替换一个字符。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert edit_distance('horse', 'ros') == 3
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert edit_distance('intention', 'execution') == 5
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert edit_distance('', 'a') == 1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert edit_distance('abc', 'abc') == 0
+def edit_distance(word1, word2):
+    """变体：编辑距离 (Levenshtein)。
+
+    思路：dp[i][j] = word1[:i] 变成 word2[:j] 的最少操作；
+    末字符相同取对角线，否则在替换/删除/插入三者中取最小 +1。
+    """
+    n, m = len(word1), len(word2)
+    dp = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        dp[i][0] = i
+    for j in range(m + 1):
+        dp[0][j] = j
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if word1[i - 1] == word2[j - 1]:
+                dp[i][j] = dp[i - 1][j - 1]
+            else:
+                dp[i][j] = 1 + min(
+                    dp[i - 1][j - 1],  # 替换
+                    dp[i - 1][j],      # 删除
+                    dp[i][j - 1],      # 插入
+                )
+    return dp[n][m]
+
+
+# 题目：给定整数数组，返回连续子数组的最大和；空数组返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([1]) == 1
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([-1, -2, -3]) == -1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([]) == 0
+def max_subarray_sum(nums):
+    """变体：最大子数组和 (Kadane)。
+
+    思路：dp[i] = 以 nums[i] 结尾的最大连续和 = max(nums[i], dp[i-1]+nums[i])；
+    滚动一个变量即可，全局取 max。
+    """
+    if not nums:
+        return 0
+    best = cur = nums[0]
+    for x in nums[1:]:
+        cur = max(x, cur + x)
+        best = max(best, cur)
+    return best

@@ -75,3 +75,81 @@ def longest_increasing_subsequence(nums):
 # assert coin_change([], 0) == 0
 def coin_change(coins, amount):
     pass
+
+
+# 题目：给定两个字符串，返回最长公共子串（必须连续）的长度；任一为空返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('abcde', 'abfce') == 2
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('aaaa', 'aa') == 2
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('abc', 'def') == 0
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_common_substring('', 'abc') == 0
+def longest_common_substring(s, t):
+    pass
+
+
+# 题目：给定两个字符串，返回最长公共子序列（可不连续）的长度；任一为空返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('abcde', 'ace') == 3
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('abc', 'abc') == 3
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('abc', 'def') == 0
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_common_subsequence('', 'a') == 0
+def longest_common_subsequence(s, t):
+    pass
+
+
+# 题目：给定字符串，返回最长回文子串（连续）的长度；空串返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('babad') == 3
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('cbbd') == 2
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('a') == 1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_substring('') == 0
+def longest_palindromic_substring(s):
+    pass
+
+
+# 题目：给定字符串，返回最长回文子序列（可不连续）的长度；空串返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('bbbab') == 4
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('cbbd') == 2
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('a') == 1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert longest_palindromic_subsequence('') == 0
+def longest_palindromic_subsequence(s):
+    pass
+
+
+# 题目：给定两个字符串 word1、word2，返回将 word1 变成 word2 的最少操作数；操作仅为插入、删除或替换一个字符。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert edit_distance('horse', 'ros') == 3
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert edit_distance('intention', 'execution') == 5
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert edit_distance('', 'a') == 1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert edit_distance('abc', 'abc') == 0
+def edit_distance(word1, word2):
+    pass
+
+
+# 题目：给定整数数组，返回连续子数组的最大和；空数组返回 0。
+# 测试案例 1（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+# 测试案例 2（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([1]) == 1
+# 测试案例 3（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([-1, -2, -3]) == -1
+# 测试案例 4（输入见调用参数，预期结果见断言）：
+# assert max_subarray_sum([]) == 0
+def max_subarray_sum(nums):
+    pass
